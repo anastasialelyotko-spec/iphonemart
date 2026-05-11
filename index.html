@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Premium iPhone Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:linear-gradient(180deg,#18181f,#2f2545);color:#f4f4f5;overflow-x:hidden}
+.page{display:none;min-height:100vh;padding:18px}
+.page.active{display:block}
+.banner{background:linear-gradient(135deg,#262631,#4F3B78);border-radius:28px;padding:20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.badge{background:#F2C94C;color:#1b1b22;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;width:max-content}
+.banner h1{font-size:28px;margin:10px 0}
+.banner p{opacity:.8;font-size:14px}
+.banner img{width:120px}
+.categories{display:flex;gap:10px;overflow:auto;scrollbar-width:none;-ms-overflow-style:none;margin-bottom:20px}
+.categories div{background:#25252d;padding:10px 16px;border-radius:16px;white-space:nowrap}
+h2{font-size:22px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#22222c;border:2px solid transparent;border-radius:24px;padding:12px;text-align:center;transition:.2s;cursor:pointer}
+.card.selected{border-color:#F2C94C;background:#31294a}
+.card img{width:100%;height:150px;object-fit:contain}
+.card h3{font-size:15px;margin-top:8px}
+.small-badge{display:inline-block;background:#F2C94C;color:#1b1b22;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;margin-top:6px}
+.btn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#F2C94C;color:#1b1b22;border:none;padding:16px 44px;border-radius:18px;font-weight:700;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.5}
+.selected-list{display:flex;gap:12px;overflow:auto;margin-bottom:20px}
+.selected-item{background:#22222c;border-radius:20px;padding:12px;min-width:180px}
+.selected-item img{width:70px;height:70px;object-fit:contain}
+select,input[type=range]{width:100%;margin-top:12px}
+.storage-select{appearance:none;-webkit-appearance:none;background:linear-gradient(180deg,#2d2d3b,#23232d);border:1px solid rgba(242,201,76,.25);color:#f4f4f5;padding:14px 16px;border-radius:18px;font-size:14px;font-weight:600;outline:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%23F2C94C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:44px;box-shadow:0 0 0 1px rgba(255,255,255,.03) inset}
+.storage-select:focus{border-color:#F2C94C;box-shadow:0 0 0 3px rgba(242,201,76,.12)}
+.accessories{display:flex;gap:14px;overflow:auto;padding-bottom:10px}
+.acc-card{background:#fff;border-radius:20px;padding:12px;min-width:120px;text-align:center;border:2px solid transparent;cursor:pointer}
+.acc-card.selected{border-color:#F2C94C}
+.acc-card img{width:100%;height:90px;object-fit:contain}
+.slider-wrap{margin-top:24px;background:#22222c;padding:16px;border-radius:22px}
+.months{display:flex;justify-content:space-between;font-size:13px;opacity:.8;margin-top:6px}
+.delivery{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:90vh}
+.delivery img{width:220px;margin-bottom:24px}
+.delivery h1{font-size:38px}
+.delivery p{opacity:.7;margin-top:8px}
+::-webkit-scrollbar{display:none}
+body{max-width:430px;margin:0 auto;min-height:100vh}
+.banner{padding:18px;border-radius:24px;gap:12px}
+.banner img{width:105px}
+.banner h1{font-size:24px;line-height:1.1}
+.grid{grid-template-columns:1fr 1fr;gap:12px}
+.card{padding:10px;border-radius:22px}
+.card img{height:135px}
+.card h3{font-size:14px;line-height:1.25}
+.selected-list{padding-bottom:4px}
+.selected-item{min-width:210px;padding:16px;border-radius:24px;background:linear-gradient(180deg,#252533,#2d2540);border:1px solid rgba(242,201,76,.15)}
+.selected-item img{width:86px;height:86px;object-fit:contain;margin-bottom:8px}
+.accessories{padding-bottom:8px;margin-top:10px}
+.acc-card{min-width:138px;padding:14px;border-radius:24px}
+.acc-card img{height:110px}
+.btn{width:calc(100% - 36px);max-width:360px;bottom:18px;padding:16px;border-radius:20px}
+.delivery img{width:190px}
+.delivery h1{font-size:34px}
+@media(max-width:380px){.banner h1{font-size:21px}.card img{height:120px}.btn{padding:15px}}
+</style>
+</head>
+<body>
+<div class="page active" id="page1">
+<div class="banner">
+<div>
+<div class="badge">NEW</div>
+<h1>iPhone 18 Collection</h1>
+<p>Choose your premium device</p>
+</div>
+<img src="https://estore.ua/ua/media/catalog/product/cache/9/small_image/295x295/9df78eab33525d08d6e5fb8d27136e95/i/p/iphone-17-storage-select-202509-mistblue_1.png">
+</div>
+<div class="categories"><div>New</div><div>iPhone</div><div>Pro</div><div>Air</div><div>Accessories</div></div>
+<h2>Choose Your iPhones</h2>
+<div class="grid" id="phones"></div>
+<button class="btn" id="continue1" disabled>Continue</button>
+</div>
+<div class="page" id="page2">
+<h2>Your Selection</h2>
+<div class="selected-list" id="selectedPhones"></div>
+<h2>Choose Accessories</h2>
+<div class="accessories" id="accessories"></div>
+<div class="slider-wrap">
+<h3>Payback Terms</h3>
+<input type="range" min="0" max="4" value="0" id="payback">
+<div class="months"><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span></div>
+</div>
+<button class="btn" id="continue2">OK</button>
+</div>
+<div class="page" id="page3">
+<div class="delivery">
+<img src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png">
+<h1>On The Way</h1>
+
+</div>
+</div>
+<script>
+const phones=[
+{name:'iPhone 18',img:'https://estore.ua/ua/media/catalog/product/cache/9/small_image/295x295/9df78eab33525d08d6e5fb8d27136e95/i/p/iphone-17-storage-select-202509-mistblue_1.png',new:true},
+{name:'iPhone 18 Pro',img:'https://img.ixbt.site/live/topics/preview/00/14/17/37/46c05494a5.jpg',new:true},
+{name:'iPhone 18 Pro Max',img:'https://m-cdn.phonearena.com/images/articles/445975-image/Black-iPhone-18-Pro-concept-render-Weibo.webp',new:true},
+{name:'iPhone 17 Air',img:'https://estore.ua/ua/media/catalog/product/cache/9/image/650x650/9df78eab33525d08d6e5fb8d27136e95/i/p/iphone-air-storage-select-202509-skyblue.png'},
+{name:'iPhone 17',img:'https://files.foxtrot.com.ua/PhotoNew/img_0_60_12262_0_1_YHUkWD.jpg'},
+{name:'iPhone 17 Pro',img:'https://i.allo.ua/media/catalog/product/cache/1/image/710x600/602f0fa2c1f0d1ba5e241f914e856ff9/i/p/iphone-17-pro-finish-select-202509-6-3inch-silver_result_2_1.webp'},
+{name:'iPhone 17 Pro Orange',img:'https://cdn.comfy.ua/media/catalog/product/cache/5/image/600x/9df78eab33525d08d6e5fb8d27136e95/i/p/iphone_17_pro_cosmic_orange_pdp_image_position_1__ce-ww_2.jpg'},
+{name:'iPhone 17 Pro Max',img:'https://mobileplanet.ua/uploads/product/2025-9-11/apple-iphone-17-pro-max-2tb-deep-blue-mg014-354285.webp'}
+];
+const accessories=[
+'https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/MQD83?wid=572&hei=572&fmt=jpeg&qlt=95&.v=1660803972361',
+'https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/airpods-max-select-skyblue-202011?wid=572&hei=572&fmt=jpeg&qlt=95&.v=1604022365000',
+'https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/MXP93?wid=572&hei=572&fmt=jpeg&qlt=95&.v=1723229620717',
+'https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/MA7F4?wid=572&hei=572&fmt=jpeg&qlt=95&.v=1723850332795',
+'https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/MA6A4?wid=572&hei=572&fmt=jpeg&qlt=95&.v=1723853074239',
+'https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/MYYT3?wid=572&hei=572&fmt=jpeg&qlt=95'
+];
+const selected=[];
+const phoneWrap=document.getElementById('phones');
+phones.forEach((p,i)=>{
+const el=document.createElement('div');
+el.className='card';
+el.innerHTML=`<img src="${p.img}"><h3>${p.name}</h3>${p.new?'<div class="small-badge">NEW</div>':''}`;
+el.onclick=()=>{
+if(el.classList.contains('selected')){el.classList.remove('selected');selected.splice(selected.indexOf(i),1)}
+else if(selected.length<3){el.classList.add('selected');selected.push(i)}
+document.getElementById('continue1').disabled=selected.length!==3;
+};
+phoneWrap.appendChild(el)
+});
+document.getElementById('continue1').onclick=()=>{
+document.getElementById('page1').classList.remove('active');
+document.getElementById('page2').classList.add('active');
+const wrap=document.getElementById('selectedPhones');
+wrap.innerHTML='';
+selected.forEach(i=>{
+const p=phones[i];
+wrap.innerHTML+=`<div class='selected-item'><img src='${p.img}'><div>${p.name}</div><select class='storage-select'><option>128 GB</option><option>256 GB</option><option>512 GB</option><option>1 TB</option><option>2 TB</option></select></div>`
+});
+};
+const accWrap=document.getElementById('accessories');
+accessories.forEach(img=>{
+const el=document.createElement('div');
+el.className='acc-card';
+el.innerHTML=`<img src='${img}'>`;
+el.onclick=()=>el.classList.toggle('selected');
+accWrap.appendChild(el)
+});
+document.getElementById('continue2').onclick=()=>{
+document.getElementById('page2').classList.remove('active');
+document.getElementById('page3').classList.add('active');
+}
+</script>
+</body>
+</html>
